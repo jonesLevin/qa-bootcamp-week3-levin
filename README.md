@@ -56,3 +56,8 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+
+## What's New 
+1. `sql/data-quality.sql` - This is an SQL script with queries to the `shop.db` database 
+2. `python_basics` - Folder has two files `dictionaries.py` and  `functions.py` that show my follow-along on the python topics in the bootcamp
+3. `src/profile_validator.py` - This function implements the profile validator task we covered in week2 converted to Python.
