@@ -1,0 +1,11 @@
+from pathlib import Path
+import sys
+
+root_dir = Path(__file__).resolve().parent.parent
+if str(root_dir) not in sys.path:
+    sys.path.insert(0, str(root_dir))
+
+from pytest_basics import get_weather
+
+def test_get_weather():
+    assert get_weather(21) == "Cold"
