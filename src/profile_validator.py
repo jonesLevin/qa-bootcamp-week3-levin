@@ -2,13 +2,13 @@
 user1 = {
     "id": 1,
     "username": "JohnDoe",
-    "setting": {"notification": True},
+    "settings": {"notifications": True},
 }
 
 user2 = {
     "id": 2,
     "username": "JaneDoe",
-    "setting": {"notification": False},
+    "settings": {"notifications": False},
 }
 
 user3 = {
@@ -16,17 +16,23 @@ user3 = {
     "username": "SamSmith",
 }
 
+user4 = {
+    "id": 4,
+    "username": "AnnSmith",
+    "settings": {}
+}
 
 def is_notified(user: dict) -> bool:
     """Return the notification value or False when setting or notification is missing."""
-    setting = user.get("setting")
-    if setting is None: 
+    settings = user.get("settings")
+    if settings is None: 
         return False
 
-    notification = setting.get("notification")
-    return notification if notification is not None else False
+    notifications = settings.get("notifications")
+    return notifications if notifications is not None else False
 
 
-print(is_notified(user1))
-print(is_notified(user2))
-print(is_notified(user3))
+print(f'User: {user1["username"]} is notified: {is_notified(user1)}')
+print(f'User: {user2["username"]} is notified: {is_notified(user2)}')
+print(f'User: {user3["username"]} is notified: {is_notified(user3)}')
+print(f'User: {user4["username"]} is notified: {is_notified(user4)}')

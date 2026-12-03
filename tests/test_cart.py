@@ -1,0 +1,41 @@
+
+import requests
+
+URL = "https://api.practicesoftwaretesting.com"
+
+
+def get_first_product_id():
+    response = requests.get(f"{URL}/products", timeout=10)
+    assert response.status_code == 200
+    return response.json()["data"][0]["id"]
+
+
+def test_add_product_to_cart(cart):
+    # Verify we have the correct fixture
+    print("cart id:", cart)
+
+    product_id = get_first_product_id()
+
+    add = requests.post(
+        f"{URL}/carts/{cart}",
+        data={"product_id": product_id, "quantity": 2},
+        timeout=10,
+    )
+    assert add.status_code == 200, add.text
+
+    get = requests.get(f"{URL}/carts/{cart}", timeout=10)
+    assert get.status_code == 200
+
+
+def test_missing_quantity_is_rejected(cart):
+    # Verify we have the correct fixture
+    print("cart id:", cart)
+
+    product_id = get_first_product_id()
+
+    response = requests.post(
+        f"{URL}/carts/{cart}",
+        data={"product_id": product_id},
+        timeout=10,
+    )
+    assert response.status_code == 422
