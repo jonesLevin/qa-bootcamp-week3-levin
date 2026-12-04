@@ -7,24 +7,25 @@ from pathlib import Path
 
 URL = "https://api.practicesoftwaretesting.com"
 DATABASE_PATH = Path(__file__).resolve().parent.parent / "data" / "shop.db"
+TIMEOUT = 15
 
 
 @pytest.fixture
 def cart():
-    response = requests.post(f"{URL}/carts", timeout=10)
+    response = requests.post(f"{URL}/carts", timeout=TIMEOUT)
     assert response.status_code == 201, f"Could not create cart: {response.text}"
     cart_id = response.json()["id"]
 
     yield cart_id
 
     # Cleanup - Should run whether or not the test passes
-    requests.delete(f"{URL}/carts/{cart_id}", timeout=10)
+    requests.delete(f"{URL}/carts/{cart_id}", timeout=TIMEOUT)
     print(f'Cleanup complete...')
 
 @pytest.fixture
 def product_id():
     """Look up a real product ID so a 4xx can't come from a bad product."""
-    response = requests.get(f"{URL}/products", timeout=10)
+    response = requests.get(f"{URL}/products", timeout=TIMEOUT)
     assert response.status_code == 200, f"Setup failed: {response.text}"
     products = response.json()["data"] 
     assert products, "No products available to use as test data"

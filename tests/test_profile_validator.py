@@ -8,10 +8,10 @@ from profile_validator import is_notified
 @pytest.mark.parametrize(
     "user, expected",
     [
-        ({"id": 1, "username": "JohnDoe", "setting": {"notification": True}}, True),
-        ({"id": 2, "username": "JaneDoe", "setting": {"notification": False}}, False),
+        ({"id": 1, "username": "JohnDoe", "settings": {"notifications": True}}, True),
+        ({"id": 2, "username": "JaneDoe", "settings": {"notifications": False}}, False),
         ({"id": 3, "username": "SamSmith"}, False),
-        ({"id": 4, "username": "AnnLee", "setting": {}}, False),
+        ({"id": 4, "username": "AnnLee", "settings": {}}, False),
     ],
     ids=["enabled", "disabled", "missing_setting", "empty_setting"],
 )
