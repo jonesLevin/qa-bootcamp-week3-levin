@@ -1,16 +1,3 @@
-# QA Bootcamp: Week 3 starter
-
-This is your starting point for Week 3. Create your own copy with **Use this template**, then clone your copy.
-
-## What's in here
-
-| Folder | What it's for |
-|---|---|
-| `data/` | `shop.db`, a SQLite database for an online hardware shop (customers, products, orders, order_items). |
-| `sql/` | Your SQL queries go here. |
-| `python_basics/` | Your Python practice scripts go here. |
-| `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
-| `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
 
 ## You need
 
@@ -26,18 +13,6 @@ python3 -m venv venv
 
 Activate it.
 
-Mac or Linux:
-
-```bash
-source venv/bin/activate
-```
-
-Windows:
-
-```
-venv\Scripts\activate
-```
-
 Install the packages:
 
 ```bash
@@ -50,14 +25,11 @@ pip install -r requirements.txt
 pytest
 ```
 
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
-
-```python
-from chatbot import ask, all_answers
-from agent import run_agent
-```
-
 ## What's New 
 1. `sql/data-quality.sql` - This is an SQL script with queries to the `shop.db` database 
 2. `python_basics` - Folder has two files `dictionaries.py` and  `functions.py` that show my follow-along on the python topics in the bootcamp
 3. `src/profile_validator.py` - This function implements the profile validator task we covered in week2 converted to Python.
+
+## What `strict=True` does
+
+With strict=True, if a test marked xfail unexpectedly passes, pytest reports it as a failure and fails the run, which is useful for a known defect because it alerts us that the bug has been fixed
