@@ -9,7 +9,7 @@ def get_first_product_id():
     response = requests.get(f"{URL}/products", timeout=10)
     assert response.status_code == 200
     return response.json()["data"][0]["id"]
-
+# 
 
 def test_add_product_to_cart(cart):
     # Verify we have the correct fixture

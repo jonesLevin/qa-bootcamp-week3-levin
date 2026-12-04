@@ -4,7 +4,7 @@ import requests
 URL = "https://api.practicesoftwaretesting.com"
 TIMEOUT = 15
 
-
+# 
 def test_get_products_returns_200_and_positive_total():
     response = requests.get(f"{URL}/products", timeout=TIMEOUT)
 

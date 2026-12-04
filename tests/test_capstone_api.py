@@ -36,7 +36,7 @@ def test_getting_not_existing_cart_returns_404():
     response = requests.get(f"{URL}/carts/{cart_id}", timeout=TIMEOUT)
     assert response.status_code == 404 
 
-
+# 
 @pytest.mark.parametrize("bad_quantity", [0, -1, "abc", 1.5])
 def test_add_product_with_invalid_quantity_is_rejected(
     cart, product_id, bad_quantity

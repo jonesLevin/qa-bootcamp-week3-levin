@@ -41,6 +41,7 @@ def test_no_product_has_negative_stock(db):
     # Check that count is zero
     assert count == 0, f"{count} products have negative stock"
 
+# 
 @pytest.mark.xfail(strict=True, reason="Some orders have no order items")
 def test_every_order_has_at_least_one_item(db):
     rows = db.execute("""

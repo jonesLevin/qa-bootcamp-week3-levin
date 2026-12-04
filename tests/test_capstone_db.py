@@ -6,7 +6,7 @@ def test_every_customer_has_an_email_address(db):
     """).fetchall()
 
     assert rows == [], f"{len(rows)} orders have no matching customer: {rows}"
-
+# 
 
 def test_every_order_item_has_an_existing_order(db):
     rows = db.execute("""
