@@ -21,6 +21,15 @@ def cart():
     requests.delete(f"{URL}/carts/{cart_id}", timeout=10)
     print(f'Cleanup complete...')
 
+@pytest.fixture
+def product_id():
+    """Look up a real product ID so a 4xx can't come from a bad product."""
+    response = requests.get(f"{URL}/products", timeout=10)
+    assert response.status_code == 200, f"Setup failed: {response.text}"
+    products = response.json()["data"] 
+    assert products, "No products available to use as test data"
+    return products[0]["id"]
+
 
 @pytest.fixture
 def db():
