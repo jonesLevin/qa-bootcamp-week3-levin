@@ -20,7 +20,8 @@ def cart():
 
     # Cleanup - Should run whether or not the test passes
     requests.delete(f"{URL}/carts/{cart_id}", timeout=TIMEOUT)
-    print(f'Cleanup complete...')
+    assert requests.get(f"{URL}/carts/{cart_id}", timeout=TIMEOUT).status_code == 404, "Cart not cleaned up"
+
 
 @pytest.fixture
 def product_id():

@@ -22,6 +22,7 @@ def test_create_cart_returns_201():
     finally:
         if cart_id:
             requests.delete(f"{URL}/carts/{cart_id}", timeout=TIMEOUT)
+        assert requests.get(f"{URL}/carts/{cart_id}", timeout=TIMEOUT).status_code == 404
 
 
 def test_getting_not_existing_cart_returns_404():
