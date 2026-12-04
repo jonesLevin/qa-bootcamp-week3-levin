@@ -27,4 +27,5 @@ def db():
     connection = sqlite3.connect(f"file:{DATABASE_PATH}?mode=ro", uri=True)
     
     yield connection
+    
     connection.close()

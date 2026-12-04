@@ -3,7 +3,7 @@ import requests
 
 URL = "https://api.practicesoftwaretesting.com"
 
-
+# Helper function
 def get_first_product_id():
     response = requests.get(f"{URL}/products", timeout=10)
     assert response.status_code == 200
