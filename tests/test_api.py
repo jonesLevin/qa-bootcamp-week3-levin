@@ -2,10 +2,11 @@
 import requests
 
 URL = "https://api.practicesoftwaretesting.com"
+TIMEOUT = 15
 
-
+# 
 def test_get_products_returns_200_and_positive_total():
-    response = requests.get(f"{URL}/products", timeout=10)
+    response = requests.get(f"{URL}/products", timeout=TIMEOUT)
 
     assert response.status_code == 200
 
@@ -16,7 +17,7 @@ def test_get_products_returns_200_and_positive_total():
 
 
 def test_first_product_has_name_and_price():
-    response = requests.get(f"{URL}/products", timeout=10)
+    response = requests.get(f"{URL}/products", timeout=TIMEOUT)
     assert response.status_code == 200
 
     products = response.json()["data"]
